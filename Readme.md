@@ -2,7 +2,14 @@
 
 Measure particle sizes from microscope images and video in place of slow manual measurement.
 
-**Status:** planning. No code yet.
+**Status:** foundation in progress. The app can upload an image, display it, and run a first OpenCV watershed segmentation.
+
+## Run locally
+```bash
+python -m pip install -r requirements.txt
+streamlit run app.py
+```
+Upload a microscope image and choose **Run segmentation** to see the watershed boundary overlay.
 
 ## What it will do
 - Accept an image or video upload
@@ -29,19 +36,16 @@ Measure particle sizes from microscope images and video in place of slow manual 
 
 Details and tutorials are in [ROADMAP.md](ROADMAP.md).
 
-## Planned structure
+## Current structure
 ```
-├── app.py              # Streamlit dashboard
+├── app.py                  # Streamlit upload and display interface
 ├── analyzer/
-│   ├── watershed.py    # classical segmentation
-│   ├── yolo.py         # model inference
-│   ├── measure.py      # size calculations
-│   └── plots.py        # charts
-├── models/             # trained weights
-├── samples/            # test images
-├── tests/
-└── requirements.txt
+│   └── watershed.py        # preprocessing and watershed segmentation
+├── particle.jpg            # sample image
+└── requirements.txt        # runtime dependencies
 ```
+
+Measurement, model inference, charts, video support, and automated tests are still planned.
 
 ## Tech stack
 Python, OpenCV, NumPy, pandas, Ultralytics YOLOv8, Plotly, Streamlit
